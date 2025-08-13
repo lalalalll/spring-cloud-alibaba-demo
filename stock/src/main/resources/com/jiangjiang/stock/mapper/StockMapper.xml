@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 
+    库存数据访问层映射文件
+    定义库存相关的SQL操作，包括增删改查和库存扣减功能
+    对应StockMapper接口，实现数据库操作
+-->
+<mapper namespace="com.jiangjiang.stock.mapper.StockMapper">
+  
+  <!-- 
+      结果映射配置
+      将数据库查询结果映射到Stock实体类
+  -->
+  <resultMap id="BaseResultMap" type="com.jiangjiang.stock.pojo.Stock">
+    <!-- 主键映射 -->
+    <id column="id" jdbcType="INTEGER" property="id" />
+    <!-- 商品ID映射 -->
+    <result column="product_id" jdbcType="INTEGER" property="productId" />
+    <!-- 库存数量映射 -->
+    <result column="count" jdbcType="INTEGER" property="count" />
+  </resultMap>
+  
+  <!-- 
+      根据主键删除库存记录
+      参数：库存记录ID
+      返回：影响的行数
+  -->
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from stock_tbl
+    where id = #{id,jdbcType=INTEGER}
+  </delete>
+  
+  <!-- 
+      插入新库存记录
+      参数：Stock对象
+      返回：影响的行数
+      注意：支持自动生成主键
+  -->
+  <insert id="insert" parameterType="com.jiangjiang.stock.pojo.Stock">
+    insert into stock_tbl (id, product_id, count
+      )
+    values (#{id,jdbcType=INTEGER}, #{productId,jdbcType=INTEGER}, #{count,jdbcType=INTEGER}
+      )
+  </insert>
+  
+  <!-- 
+      根据主键更新库存信息
+      参数：Stock对象
+      返回：影响的行数
+  -->
+  <update id="updateByPrimaryKey" parameterType="com.jiangjiang.stock.pojo.Stock">
+    update stock_tbl
+    set product_id = #{productId,jdbcType=INTEGER},
+      count = #{count,jdbcType=INTEGER}
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+  
+  <!-- 
+      根据主键查询库存详情
+      参数：库存记录ID
+      返回：Stock对象，如果不存在则返回null
+  -->
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select id, product_id, count
+    from stock_tbl
+    where id = #{id,jdbcType=INTEGER}
+  </select>
+  
+  <!-- 
+      查询所有库存记录
+      返回：Stock对象列表
+  -->
+  <select id="selectAll" resultMap="BaseResultMap">
+    select id, product_id, count
+    from stock_tbl
+  </select>
+
+  <!-- 
+      扣减库存
+      功能：将指定商品的库存数量减1
+      参数：商品ID
+      返回：影响的行数
+      
+      业务场景：
+      - 用户下单时调用此方法扣减库存
+      - 确保库存充足的情况下进行扣减
+      - 支持分布式事务，确保数据一致性
+      
+      注意事项：
+      - 此操作应该在分布式事务中执行
+      - 需要确保库存充足，避免出现负数
+      - 建议在应用层增加库存检查逻辑
+  -->
+  <update id="reduct">
+    update stock_tbl set `count`=`count`-1
+    where product_id=#{product_id}
+  </update>
+</mapper>

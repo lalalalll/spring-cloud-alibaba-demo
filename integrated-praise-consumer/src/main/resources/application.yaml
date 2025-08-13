@@ -1,0 +1,72 @@
+# 消息消费者服务配置文件
+# 配置消息消费者服务的基本信息、服务发现、配置中心、消息队列等
+
+# Spring框架配置
+spring:
+  # 应用名称，用于服务注册和发现
+  application:
+    name: integrated-consumer
+  
+  # Spring Cloud配置
+  cloud:
+    # Nacos配置
+    nacos:
+      # 配置中心配置
+      config:
+        # 配置文件扩展名
+        file-extension: yaml
+        # Nacos配置中心服务器地址
+        server-addr: 127.0.0.1:8848
+      
+      # 服务发现配置
+      discovery:
+        # Nacos服务发现服务器地址
+        server-addr: 127.0.0.1:8848
+    
+    # Spring Cloud Stream配置
+    stream:
+      # 函数定义配置
+      function:
+        # 定义消费者函数名称，对应ListenerAutoConfiguration中的consumer方法
+        definition: consumer;
+      
+      # 消息绑定配置
+      bindings:
+        # 消费者输入通道配置
+        consumer-in-0:
+          # 消息来源的RocketMQ Topic
+          destination: PRAISE-TOPIC-01
+          # 消息内容类型，JSON格式
+          content-type: application/json
+          # 消费者组名，用于负载均衡和消息去重
+          group: praise-consumer-group-PRAISE-TOPIC-01
+
+      # RocketMQ绑定器配置
+      rocketmq:
+        # RocketMQ绑定器配置
+        binder:
+          # RocketMQ NameServer地址
+          name-server: 127.0.0.1:9876
+        
+        # RocketMQ绑定配置
+        bindings:
+          # 消费者输入通道的RocketMQ配置
+          consumer-in-0:
+            # 消费者配置
+            consumer:
+              # 拉取消息的时间间隔，单位：毫秒
+              pullInterval: 4000
+              # 每次拉取的消息数量
+              pullBatchSize: 4
+  
+  # 配置导入
+  config:
+    import:
+      # 从Nacos配置中心导入integrated-provider.yaml配置文件
+      # optional:表示如果配置不存在也不会报错
+      - optional:nacos:integrated-provider.yaml
+
+# 服务器配置
+server:
+  # 消息消费者服务端口
+  port: 8014

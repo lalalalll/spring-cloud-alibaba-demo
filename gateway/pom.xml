@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+    网关服务模块POM文件
+    网关是微服务架构的入口，负责路由转发、负载均衡、安全控制等功能
+    本模块使用Spring Cloud Gateway作为网关实现
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <!-- Maven项目模型版本 -->
+    <modelVersion>4.0.0</modelVersion>
+    
+    <!-- 继承父项目，获取统一的依赖管理 -->
+    <parent>
+        <groupId>com.xs</groupId>
+        <artifactId>xs-springcloudalibaba</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+    
+    <!-- 项目基本信息 -->
+    <groupId>com.xs</groupId>
+    <artifactId>gateway</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>gateway</name>
+    <description>gateway</description>
+
+    <!-- 项目属性配置 -->
+    <properties>
+        <!-- 指定Java版本为17 -->
+        <java.version>17</java.version>
+    </properties>
+
+    <!-- 项目依赖配置 -->
+    <dependencies>
+        <!-- Spring Cloud Gateway 网关依赖 -->
+        <!-- 提供路由转发、过滤器、负载均衡等网关核心功能 -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-gateway</artifactId>
+        </dependency>
+
+        <!-- Nacos配置中心依赖 -->
+        <!-- 用于从Nacos配置中心动态获取配置信息 -->
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
+        </dependency>
+
+        <!-- Nacos服务发现依赖 -->
+        <!-- 用于服务注册与发现，网关可以通过服务名访问其他微服务 -->
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
+        </dependency>
+
+        <!-- Spring Cloud LoadBalancer 负载均衡依赖 -->
+        <!-- 提供客户端负载均衡功能，支持多种负载均衡策略 -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-loadbalancer</artifactId>
+        </dependency>
+    </dependencies>
+
+    <!-- 构建配置 -->
+    <build>
+        <plugins>
+            <!-- Spring Boot Maven插件，用于打包可执行的jar文件 -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

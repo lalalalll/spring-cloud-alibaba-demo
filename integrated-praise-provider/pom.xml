@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+    消息生产者模块POM文件
+    该模块负责生产消息并发送到RocketMQ消息队列
+    主要用于处理点赞等异步业务场景，提高系统响应速度
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <!-- 继承父项目，获取统一的依赖管理 -->
+    <parent>
+        <groupId>com.xs</groupId>
+        <artifactId>xs-springcloudalibaba</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+    </parent>
+    
+    <!-- Maven项目模型版本 -->
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- 项目基本信息 -->
+    <artifactId>integrated-praise-provider</artifactId>
+
+    <!-- 项目依赖配置 -->
+    <dependencies>
+        <!-- Spring Boot Web启动器 -->
+        <!-- 提供Web开发相关功能，包括内嵌Tomcat、Spring MVC等 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- Nacos配置中心依赖 -->
+        <!-- 用于从Nacos配置中心动态获取配置信息 -->
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
+        </dependency>
+
+        <!-- Nacos服务发现依赖 -->
+        <!-- 用于服务注册与发现，让消息生产者服务能够被其他服务发现和调用 -->
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
+        </dependency>
+
+        <!-- RocketMQ Stream依赖 -->
+        <!-- 阿里巴巴开源的分布式消息队列，提供高性能的消息传递能力 -->
+        <!-- 用于异步处理点赞等业务场景，提高系统响应速度 -->
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-stream-rocketmq</artifactId>
+        </dependency>
+    </dependencies>
+    
+    <!-- 构建配置 -->
+    <build>
+        <plugins>
+            <!-- Spring Boot Maven插件，用于打包可执行的jar文件 -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

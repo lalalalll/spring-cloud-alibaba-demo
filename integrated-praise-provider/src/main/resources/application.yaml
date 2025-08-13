@@ -1,0 +1,63 @@
+# 消息生产者服务配置文件
+# 配置消息生产者服务的基本信息、服务发现、配置中心、消息队列等
+
+# Spring框架配置
+spring:
+  # 应用名称，用于服务注册和发现
+  application:
+    name: integrated-provider
+  
+  # Spring Cloud配置
+  cloud:
+    # Nacos配置
+    nacos:
+      # 配置中心配置
+      config:
+        # 配置文件扩展名
+        file-extension: yaml
+        # Nacos配置中心服务器地址
+        server-addr: 127.0.0.1:8848
+      
+      # 服务发现配置
+      discovery:
+        # Nacos服务发现服务器地址
+        server-addr: 127.0.0.1:8848
+    
+    # Spring Cloud Stream配置
+    stream:
+      # 消息绑定配置
+      bindings:
+        # 点赞消息输出通道配置
+        praise-output:                  # 消息通道名称（逻辑名称）
+          destination: PRAISE-TOPIC-01  # 消息发送的目标 RocketMQ Topic
+          content-type: application/json # 消息内容类型，表示采用 JSON 格式进行序列化
+      
+      # RocketMQ绑定器配置
+      rocketmq:
+        # RocketMQ绑定器配置
+        binder:
+          # RocketMQ NameServer地址
+          name-server: 127.0.0.1:9876
+        
+        # RocketMQ绑定配置
+        bindings:
+          # 点赞消息输出通道的RocketMQ配置
+          praise-output:
+            # 生产者配置
+            producer:
+              # 生产者组名
+              group: test
+  
+  # 配置导入
+  config:
+    import:
+      # 从Nacos配置中心导入integrated-provider.yaml配置文件
+      # optional:表示如果配置不存在也不会报错
+      - optional:nacos:integrated-provider.yaml
+
+# 服务器配置
+server:
+  # 消息生产者服务端口
+  port: 8015
+
+

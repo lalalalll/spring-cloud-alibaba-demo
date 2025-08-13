@@ -1,0 +1,57 @@
+# 订单服务配置文件
+# 配置订单服务的数据源、MyBatis、Seata等核心组件
+
+# 自定义配置项
+author: jiangjiang
+
+# Spring框架配置
+spring:
+  # 数据源配置
+  datasource:
+    # 数据库连接用户名
+    username: root
+    # 数据库连接密码（当前为空）
+    password:
+    # 数据库连接URL
+    # 连接到seata_order数据库，支持UTF-8编码，禁用SSL，使用UTC时区
+    url: jdbc:mysql://localhost:3306/seata_order?characterEncoding=utf8&useSSL=false&serverTimezone=UTC
+    # MySQL驱动类名
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 使用Druid连接池
+    type: com.alibaba.druid.pool.DruidDataSource
+
+    # 数据库初始化配置
+    # 初始化时运行SQL脚本
+    schema: classpath:sql/schema.sql
+    # 初始化模式：never表示不自动初始化
+    initialization-mode: never
+    
+# MyBatis配置
+mybatis:
+  # MyBatis映射文件位置
+  mapper-locations: classpath:com/jiangjiang/order/mapper/*Mapper.xml
+  # MyBatis配置文件位置（已注释）
+  # config-location: classpath:mybatis-config.xml
+  # 实体类包路径，用于类型别名
+  typeAliasesPackage: com.jiangjiang.order.pojo
+  # MyBatis配置项
+  configuration:
+    # 开启驼峰命名转换，将数据库下划线命名转换为Java驼峰命名
+    mapUnderscoreToCamelCase: true
+
+# Seata分布式事务配置（文件模式）
+seata:
+  # 应用ID，使用应用名称
+  application-id: ${spring.application.name}
+  # 事务服务组，使用应用名称加-group后缀
+  tx-service-group: ${spring.application.name}-group
+  # 服务配置
+  service:
+    # 虚拟组映射配置
+    vgroup-mapping:
+      # 将order-server-group映射到default事务组
+      order-server-group: default
+    # 事务组列表配置
+    grouplist:
+      # default事务组对应的Seata服务器地址
+      default: 127.0.0.1:8091

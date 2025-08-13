@@ -1,0 +1,50 @@
+# 网关服务配置文件
+# 配置网关的基本信息、服务发现、配置中心、路由规则等
+
+# 服务器配置
+server:
+  # 网关服务端口，作为整个微服务架构的统一入口
+  port: 8088
+
+# Spring框架配置
+spring:
+  # 应用名称，用于服务注册和发现
+  application:
+    name: gateway
+  
+  # Spring Cloud配置
+  cloud:
+    # Nacos配置
+    nacos:
+      # 服务发现配置
+      discovery:
+        # Nacos服务器地址，用于服务注册与发现
+        server-addr: 127.0.0.1:8848
+      
+      # 配置中心配置
+      config:
+        # Nacos配置中心服务器地址，用于动态配置管理
+        server-addr: 127.0.0.1:8848
+    
+    # 网关配置
+    gateway:
+      # 路由配置列表
+      routes:
+        # 路由规则1：点赞消息路由
+        - id: praiseItemRocketMQ                    # 路由ID，唯一标识
+          uri: lb://integrated-provider             # 目标服务URI，lb://表示负载均衡
+          predicates:                               # 断言条件，决定是否匹配该路由
+            - Path=/praise/rocketmq                 # 路径匹配，当请求路径为/praise/rocketmq时匹配此路由
+  
+  # 配置导入
+  config:
+    import:
+      # 从Nacos配置中心导入gateway.yaml配置文件
+      # optional:表示如果配置不存在也不会报错
+      - optional:nacos:gateway.yaml
+
+
+
+
+
+

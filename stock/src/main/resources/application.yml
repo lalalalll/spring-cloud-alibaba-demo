@@ -1,0 +1,62 @@
+# 库存服务配置文件
+# 配置库存服务的基本信息、服务发现、配置中心、分布式事务等
+
+# 服务器配置
+server:
+  # 库存服务端口
+  port: 8011
+
+# Spring框架配置
+spring:
+  # 应用名称，用于服务注册和发现
+  application:
+    name: stock-server
+  
+  # Spring Cloud配置
+  cloud:
+    # Nacos配置
+    nacos:
+      # 服务发现配置
+      discovery:
+        # Nacos服务器地址，用于服务注册与发现
+        server-addr: 127.0.0.1:8848
+      
+      # 配置中心配置
+      config:
+        # Nacos配置中心服务器地址，用于动态配置管理
+        server-addr: 127.0.0.1:8848
+
+    # Sentinel熔断降级配置
+    sentinel:
+      # 传输配置
+      transport:
+        # Sentinel控制台地址，用于监控和管理熔断规则
+        dashboard: 127.0.0.1:8888
+
+  # 配置导入
+  config:
+    import:
+      # 从Nacos配置中心导入stock-server.yaml配置文件
+      - nacos:stock-server.yaml
+
+# Seata分布式事务配置
+seata:
+  # 应用ID，通常使用应用名称
+  application-id: ${spring.application.name}
+  
+  # 事务服务组，用于标识事务组
+  tx-service-group: ${spring.application.name}-group
+  
+  # 服务配置
+  service:
+    # 虚拟组映射配置
+    vgroup-mapping:
+      # 将stock-server-group映射到default事务组
+      stock-server-group: default
+    
+    # 事务组列表配置
+    grouplist:
+      # default事务组对应的Seata服务器地址
+      default: 127.0.0.1:8091
+
+

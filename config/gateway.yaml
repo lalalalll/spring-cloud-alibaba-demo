@@ -1,0 +1,25 @@
+# 网关路由配置文件
+# 配置Spring Cloud Gateway的路由规则，实现请求转发和负载均衡
+
+# Spring Cloud配置
+spring:
+  cloud: 
+    gateway:
+      # 路由规则配置
+      # 定义请求的路由转发规则
+      routes:
+        # 订单服务路由规则
+        - id: order_route  # 路由的唯一标识，路由到order
+          uri: lb://order-server  # 需要转发的地址，lb: 使用nacos中的本地负载均衡策略，order-server为服务名
+          # 断言规则，用于路由规则的匹配
+          # 当请求路径以/order/开头时，匹配此路由
+          predicates:
+            - Path=/order/**
+        
+        # 库存服务路由规则
+        - id: stock_route  # 路由的唯一标识，路由到stock
+          uri: lb://stock-server  # 需要转发的地址，lb: 使用nacos中的本地负载均衡策略，stock-server为服务名
+          # 断言规则，用于路由规则的匹配
+          # 当请求路径以/stock/开头时，匹配此路由
+          predicates:
+            - Path=/stock/**

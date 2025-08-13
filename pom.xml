@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+    Spring Cloud Alibaba 微服务项目根目录POM文件
+    这是一个多模块的Maven项目，包含了完整的微服务架构组件
+    项目结构：
+    - order: 订单服务模块
+    - stock: 库存服务模块  
+    - gateway: 网关服务模块
+    - integrated-praise-provider: 消息生产者模块
+    - integrated-praise-consumer: 消息消费者模块
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <!-- Maven项目模型版本 -->
+    <modelVersion>4.0.0</modelVersion>
+    
+    <!-- 继承Spring Boot父项目，提供统一的依赖管理和插件配置 -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.2.5</version>
+        <relativePath/> <!-- lookup parent from repository -->
+    </parent>
+    
+    <!-- 项目基本信息 -->
+    <groupId>com.xs</groupId>
+    <artifactId>xs-springcloudalibaba</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>xs-springcloudalibaba</name>
+    <description>xs-springcloudalibaba</description>
+    <!-- 打包类型为pom，表示这是一个父项目，不直接打包 -->
+    <packaging>pom</packaging>
+
+    <!-- 子模块列表，Maven会自动构建这些模块 -->
+    <modules>
+        <module>order</module>                    <!-- 订单服务 -->
+        <module>stock</module>                    <!-- 库存服务 -->
+        <module>gateway</module>                  <!-- 网关服务 -->
+        <module>integrated-praise-provider</module> <!-- 消息生产者 -->
+        <module>integrated-praise-consumer</module> <!-- 消息消费者 -->
+    </modules>
+
+    <!-- 项目属性配置 -->
+    <properties>
+        <!-- 指定Java版本为17，与Spring Boot 3.x要求一致 -->
+        <java.version>17</java.version>
+    </properties>
+
+    <!-- 依赖管理配置，统一管理所有子模块的依赖版本 -->
+    <dependencyManagement>
+        <dependencies>
+            <!-- Spring Cloud Alibaba 依赖管理，统一管理Alibaba组件的版本 -->
+            <dependency>
+                <groupId>com.alibaba.cloud</groupId>
+                <artifactId>spring-cloud-alibaba-dependencies</artifactId>
+                <version>2023.0.1.0</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- Spring Cloud 依赖管理，统一管理Spring Cloud组件的版本 -->
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>2023.0.3</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <!-- 所有子模块都会继承的公共依赖 -->
+    <dependencies>
+        <!-- Spring Boot 测试依赖，用于单元测试和集成测试 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <!-- 构建配置 -->
+    <build>
+        <plugins>
+            <!-- Spring Boot Maven插件，用于打包可执行的jar文件 -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
